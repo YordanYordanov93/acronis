@@ -1,0 +1,108 @@
+services:
+  dashboard_api: "http://localhost:8000"
+  scanner_api:   "http://localhost:8001"
+
+
+database:
+  host:     "localhost"
+  port:     5433
+  dbname:   "qa_test"
+  user:     "qa_user"
+  password: "qa_password"
+
+seed_asset:
+  hostname:     "test-asset-qa"
+  ip_address:   "10.99.99.99"
+  asset_type:   "server"
+  environment:  "staging"
+  os:           "Ubuntu 22.04"
+
+finding_statuses:
+  valid:
+    - open
+    - confirmed
+    - in_progress
+    - resolved
+    - false_positive
+  invalid:
+    - ""
+    - "nonexistent_status"
+    - "OPEN"
+    - "pending"
+    - "deleted"
+
+severities:
+  valid:
+    - low
+    - medium
+    - high
+    - critical
+
+assets:
+  valid:
+    - hostname:    "valid-server-01"
+      ip_address:  "10.1.1.1"
+      asset_type:  "server"
+      environment: "production"
+      os:          "Ubuntu 22.04"
+    - hostname:    "valid-container-01"
+      ip_address:  "172.16.0.5"
+      asset_type:  "container"
+      environment: "staging"
+      os:          "Alpine 3.18"
+
+  invalid_ip:
+    - hostname:    "bad-ip-host-a"
+      ip_address:  "999.999.999.999"
+      asset_type:  "server"
+      environment: "production"
+      os:          "Ubuntu 22.04"
+    - hostname:    "bad-ip-host-b"
+      ip_address:  "not-an-ip-address"
+      asset_type:  "server"
+      environment: "staging"
+      os:          "Alpine"
+    - hostname:    "bad-ip-host-c"
+      ip_address:  "256.0.0.1"
+      asset_type:  "server"
+      environment: "production"
+      os:          "Ubuntu 22.04"
+
+  missing_hostname:
+    ip_address:  "10.0.0.2"
+    asset_type:  "server"
+    environment: "production"
+
+  missing_ip:
+    hostname:    "no-ip-host"
+    asset_type:  "server"
+    environment: "production"
+
+
+findings:
+  notes_template: "Pytest finding — {scanner}"
+
+  scanners:
+    - "pytest-runner"
+    - "Nessus"
+    - "OpenVAS"
+
+search:
+  known_cve_prefix:  "CVE-"
+  no_match_query:    "ZZZNOMATCH12345XXXXXXXXXXXXXX"
+  unique_note_prefix: "UNIQUE-SEARCH-NOTE"
+
+cvss:
+  valid_min:   0.0
+  valid_max:   10.0
+  invalid_high: 15.0
+  invalid_low:  -1.0
+
+ui:
+  dashboard_url:    "http://localhost:8000/"
+  load_timeout_sec: 5
+  status_select_id: "status-select"   
+  filter_select_ids:
+    - "filter-severity"
+    - "filter-status"
+    - "filter-environment"
